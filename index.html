@@ -679,9 +679,51 @@ function loadVideo() {
   const wrap = document.createElement('div');
   wrap.style.cssText = 'position:relative;padding-bottom:56.25%;height:0;overflow:hidden;';
   wrap.innerHTML = `<iframe style="position:absolute;top:0;left:0;width:100%;height:100%;border:none;"
-    src="https://youtu.be/Ro4KXG0ftlsautoplay=1" allow="autoplay;fullscreen" allowfullscreen></iframe>`;
+   src="https://www.youtube.com/embed/Ro4KXG0ftls?autoplay=1" allow="autoplay;fullscreen" allowfullscreen></iframe>`;
   el.replaceWith(wrap);
 }
+// Comic reader
+const comicPages = ['comic_p1.jpg','comic_p2.jpg','comic_p3.jpg','comic_p4.jpg','comic_p5.jpg','comic_p6.jpg'];
+let currentPage = 1;
+
+function updateComic() {
+  const img = document.getElementById('comic-img');
+  const badge = document.getElementById('page-badge');
+  const thumbs = document.querySelectorAll('.thumb');
+  const btnPrev = document.getElementById('btn-prev');
+  const btnNext = document.getElementById('btn-next');
+  if (!img) return;
+  img.style.opacity = '0';
+  img.style.transition = 'opacity 0.2s';
+  setTimeout(() => {
+    img.src = comicPages[currentPage - 1];
+    img.alt = 'Comic page ' + currentPage;
+    img.style.opacity = '1';
+  }, 180);
+  badge.textContent = currentPage + ' / ' + comicPages.length;
+  btnPrev.style.opacity = currentPage === 1 ? '0.3' : '1';
+  btnNext.style.opacity = currentPage === comicPages.length ? '0.3' : '1';
+  thumbs.forEach((t, i) => {
+    const active = i === currentPage - 1;
+    t.style.border = active ? '2px solid #FFD700' : '2px solid rgba(255,255,255,0.15)';
+    t.style.opacity = active ? '1' : '0.45';
+  });
+}
+
+function nextPage() {
+  if (currentPage < comicPages.length) { currentPage++; updateComic(); }
+}
+function prevPage() {
+  if (currentPage > 1) { currentPage--; updateComic(); }
+}
+function goPage(n) {
+  currentPage = n; updateComic();
+}
+
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown') nextPage();
+  if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp')   prevPage();
+});
 </script>
 
 </body>
